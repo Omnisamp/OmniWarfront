@@ -1,0 +1,352 @@
+# OmniWarfront Configuration (Paper / Folia 1.21+)
+
+modules:
+  control-wards: true
+  death-echo: true
+  pvp-aura: true
+  boss-contribution: true
+
+autosave-interval-seconds: 120
+
+update-checker:
+  enabled: true
+  modrinth-slug: "omniwarfront"
+  spigot-resource-id: 0
+  notify-ops-on-join: true
+
+control-wards:
+  max-wards-per-player: 2
+  max-total-wards: 40
+  plant-cooldown-seconds: 60
+  lifetime-seconds: 600
+  radius: 14.0
+  tick-interval-ticks: 20
+  capture-seconds: 8
+  capture-mode: "FLIP"
+  crystal-block: "BEACON"
+  label-offset-y: 2.1
+  label-format: "&b%owner%'s Control Ward &7[%capture%%]"
+  ally-glow-color: "#38BDF8"
+  contested-glow-color: "#F97316"
+  particle: "END_ROD"
+  ally-buffs:
+    - effect: "SPEED"
+      amplifier: 0
+      duration-ticks: 60
+    - effect: "RESISTANCE"
+      amplifier: 0
+      duration-ticks: 60
+
+death-echo:
+  xp-capture-percent: 0.50
+  capture-loot: false
+  lifetime-seconds: 600
+  reclaim-radius: 3.0
+  allow-rival-contest: true
+  rival-grace-seconds: 60
+  crystal-block: "AMETHYST_CLUSTER"
+  glow-color: "#C084FC"
+  label-offset-y: 1.8
+  label-format: "&dDeath Echo: %owner% &7(%xp% XP, %items% items)"
+  particle: "SOUL_FIRE_FLAME"
+  reclaim-sound: "ENTITY_PLAYER_LEVELUP"
+
+pvp-aura:
+  starting-aura: 100
+  kill-gain: 25
+  death-loss: 15
+  min-aura: 0
+  elimination-bonus-aura: 15
+  anti-farm-cooldown-seconds: 120
+  admin-boost-amount: 150
+  tiers:
+    novice:
+      display-name: "Novice"
+      color: "&7"
+      icon: "WOODEN_SWORD"
+      min-aura: 0
+      max-health-bonus: 0.0
+      damage-bonus: 0.0
+      kill-bonus-gold: 0.0
+    vanguard:
+      display-name: "Vanguard"
+      color: "&a"
+      icon: "IRON_SWORD"
+      min-aura: 150
+      max-health-bonus: 2.0
+      damage-bonus: 0.5
+      kill-bonus-gold: 5.0
+    warlord:
+      display-name: "Warlord"
+      color: "&6"
+      icon: "DIAMOND_SWORD"
+      min-aura: 350
+      max-health-bonus: 4.0
+      damage-bonus: 1.5
+      kill-bonus-gold: 15.0
+    sovereign:
+      display-name: "Sovereign"
+      color: "&c"
+      icon: "NETHERITE_SWORD"
+      min-aura: 700
+      max-health-bonus: 6.0
+      damage-bonus: 3.0
+      kill-bonus-gold: 30.0
+  milestones:
+    reach_vanguard:
+      aura-threshold: 150
+      display-name: "&aVanguard Ascension"
+      broadcast-message: "&6%player% &7reached the &aVanguard &7PvP Aura tier!"
+      reward-commands: []
+    reach_warlord:
+      aura-threshold: 350
+      display-name: "&6Warlord Ascension"
+      broadcast-message: "&6%player% &7reached the &6Warlord &7PvP Aura tier!"
+      reward-commands: []
+    reach_sovereign:
+      aura-threshold: 700
+      display-name: "&cSovereign Ascension"
+      broadcast-message: "&6%player% &7reached the &cSovereign &7PvP Aura tier!"
+      reward-commands: []
+
+boss-contribution:
+  tracked-entity-types:
+    - "WITHER"
+    - "ENDER_DRAGON"
+    - "WARDEN"
+    - "ELDER_GUARDIAN"
+  min-boss-max-health: 80.0
+  bossbar-radius: 64.0
+  bossbar-color: "RED"
+  bossbar-title: "&c%boss% &7| &f%leaderboard%"
+  reward-tiers:
+    champion:
+      display-name: "&6Top Contributor"
+      min-percent: 0.35
+      xp-reward: 500
+      commands: []
+    vanguard:
+      display-name: "&bMajor Contributor"
+      min-percent: 0.15
+      xp-reward: 250
+      commands: []
+    striker:
+      display-name: "&aActive Contributor"
+      min-percent: 0.05
+      xp-reward: 100
+      commands: []
+    participant:
+      display-name: "&7Participant"
+      min-percent: 0.01
+      xp-reward: 40
+      commands: []
+
+gui:
+  filler-material: "GRAY_STAINED_GLASS_PANE"
+  state-enabled: "&aENABLED"
+  state-disabled: "&cDISABLED"
+  hub:
+    title: "&8OmniWarfront - Conquest Hub"
+    size: 27
+    buttons:
+      aura:
+        slot: 10
+        material: "NETHERITE_SWORD"
+        name: "&cPvP Aura & Milestones"
+        lore:
+          - "&7Current Tier: %tier_colored%"
+          - "&7Aura Score: &f%aura% &7| K/D: &a%kills%&7/&c%deaths%"
+          - "&eClick to view tiers & milestones"
+      wards:
+        slot: 12
+        material: "BEACON"
+        name: "&bActive Control Wards"
+        lore:
+          - "&7Active Server Wards: &f%total_wards%"
+          - "&7Your Wards: &f%own_wards%&7/&f%max_wards%"
+          - "&eClick to view coordinates or plant"
+      echoes:
+        slot: 14
+        material: "AMETHYST_SHARD"
+        name: "&dDeath Echo Recovery"
+        lore:
+          - "&7Your Active Echoes: &f%own_echoes%"
+          - "&7Total Server Echoes: &f%total_echoes%"
+          - "&eClick to inspect echo locations"
+      bosses:
+        slot: 16
+        material: "DRAGON_HEAD"
+        name: "&6Boss Contribution Stats"
+        lore:
+          - "&7Tracked Boss Kills: &f%boss_kills%"
+          - "&7Total Boss Damage: &f%boss_damage%"
+          - "&7Active Boss Fights: &f%active_bosses%"
+          - "&eClick to view contribution tiers"
+      admin-shortcut:
+        slot: 22
+        material: "COMPARATOR"
+        name: "&dAdmin Controls"
+        lore:
+          - "&7Plant showcase wards, test echoes, boost aura, toggle modules."
+          - "&eClick to open admin panel"
+      close:
+        slot: 26
+        material: "BARRIER"
+        name: "&cClose"
+        lore:
+          - "&7Close this menu."
+  aura-menu:
+    title: "&8PvP Aura Tiers & Milestones"
+    size: 27
+    tier-slots: [10, 12, 14, 16]
+    back-slot: 22
+    tier-lore:
+      - "&7Required Aura: &f%min_aura%"
+      - "&7Max Health Bonus: &a+%hp%"
+      - "&7Attack Damage Bonus: &c+%damage%"
+      - "&7Status: %status%"
+    status-current: "&aCURRENT TIER"
+    status-unlocked: "&eREACHED"
+    status-locked: "&cLOCKED"
+  ward-menu:
+    title: "&8Active Control Wards"
+    size: 36
+    content-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+    plant-button:
+      slot: 29
+      material: "BEACON"
+      name: "&bPlant Control Ward Here"
+      lore:
+        - "&7Deploy a Control Ward at your feet."
+        - "&7Grants ally aura buffs within &f%radius%m&7."
+    back-slot: 31
+    ward-lore:
+      - "&7Owner: &f%owner%"
+      - "&7World: &f%world%"
+      - "&7Coords: &f%x%, %y%, %z%"
+      - "&7Capture Progress: &e%capture%%"
+      - "&7Expires In: &f%ttl%s"
+  echo-menu:
+    title: "&8Death Echo Recovery Tracker"
+    size: 27
+    content-slots: [10, 11, 12, 13, 14, 15, 16]
+    back-slot: 22
+    echo-lore:
+      - "&7Owner: &f%owner%"
+      - "&7World: &f%world%"
+      - "&7Coords: &f%x%, %y%, %z%"
+      - "&7Stored XP: &a%xp%"
+      - "&7Stored Items: &f%items%"
+      - "&7Expires In: &f%ttl%s"
+  boss-menu:
+    title: "&8Boss Contribution Tiers"
+    size: 27
+    tier-slots: [10, 12, 14, 16]
+    summary-slot: 4
+    summary-material: "NETHER_STAR"
+    summary-name: "&6Your Boss Record"
+    summary-lore:
+      - "&7Boss Kills Participated: &f%boss_kills%"
+      - "&7Top Finishes: &6%top_finishes%"
+      - "&7Cumulative Damage: &c%boss_damage%"
+    back-slot: 22
+    tier-lore:
+      - "&7Minimum Share: &e%percent%%"
+      - "&7XP Reward: &a+%xp% XP"
+  admin:
+    title: "&8OmniWarfront - Admin Controls"
+    size: 36
+    modules:
+      control-wards:
+        slot: 10
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&bModule: Control Wards"
+        lore:
+          - "&7State: %state%"
+          - "&7Active Wards: &f%active_wards%"
+          - "&eClick to toggle"
+      death-echo:
+        slot: 12
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&dModule: Death Echo"
+        lore:
+          - "&7State: %state%"
+          - "&7Active Echoes: &f%active_echoes%"
+          - "&eClick to toggle"
+      pvp-aura:
+        slot: 14
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&cModule: PvP Aura"
+        lore:
+          - "&7State: %state%"
+          - "&eClick to toggle"
+      boss-contribution:
+        slot: 16
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&6Module: Boss Contribution"
+        lore:
+          - "&7State: %state%"
+          - "&7Live Fights: &f%active_bosses%"
+          - "&eClick to toggle"
+    buttons:
+      showcase-ward:
+        slot: 20
+        material: "BEACON"
+        name: "&bPlant Showcase Control Ward"
+        lore:
+          - "&7Spawns a Control Ward right in front of you."
+      showcase-echo:
+        slot: 21
+        material: "AMETHYST_CLUSTER"
+        name: "&dSpawn Test Death Echo"
+        lore:
+          - "&7Spawns a test Death Echo crystal right in front of you."
+      boost-aura:
+        slot: 22
+        material: "BLAZE_POWDER"
+        name: "&cBoost Aura Tier"
+        lore:
+          - "&7Grant yourself +%amount% Aura to test tier progression."
+      reload:
+        slot: 24
+        material: "REPEATER"
+        name: "&eReload Configuration"
+        lore:
+          - "&7Reload config.yml and refresh online players."
+      back:
+        slot: 31
+        material: "ARROW"
+        name: "&fBack to Hub"
+        lore:
+          - "&7Return to the Conquest Hub."
+
+messages:
+  prefix: "&8[&cOmniWarfront&8] &r"
+  player-only: "&cThis command can only be used by a player."
+  no-permission: "&cYou do not have permission to do that."
+  player-offline: "&cPlayer &f%player% &cis not online."
+  module-disabled: "&cModule &f%module% &cis currently disabled."
+  unknown-module: "&cUnknown module: &f%module%"
+  module-toggled: "&7Module &f%module% &7is now %state%&7."
+  reloaded: "&aConfiguration reloaded and player attributes refreshed."
+  version-info: "&7Running &fOmniWarfront v%current%&7. Update status: &f%status%&7."
+  update-available: "&eA new version is available: &f%latest% &7(current: &f%current%&7)."
+  ward-planted: "&bDeployed Control Ward at &f%x%, %y%, %z%&b."
+  ward-cooldown: "&cControl Ward deployment is on cooldown (&f%seconds%s&c)."
+  ward-limit-player: "&cYou already control the maximum &f%max% &cwards."
+  ward-limit-server: "&cThe server limit of &f%max% &cactive wards has been reached."
+  ward-flipped: "&eControl Ward captured by &f%captor%&e!"
+  ward-destroyed: "&cControl Ward destroyed by &f%captor%&c!"
+  ward-expired: "&7Your Control Ward at &f%x%, %y%, %z% &7has expired."
+  echo-created: "&dA Death Echo crystal formed at &f%x%, %y%, %z% &7(%xp% XP)."
+  echo-reclaimed: "&aReclaimed Death Echo from &f%owner% &7(+%xp% XP, %items% items)."
+  echo-stolen: "&c%claimer% &7claimed your Death Echo crystal!"
+  echo-grace: "&cThis rival Death Echo is protected for &f%seconds%s&c."
+  aura-gain: "&a+%delta% PvP Aura &7(Total: &f%aura% &7| Tier: %tier%&7)."
+  aura-loss: "&c-%delta% PvP Aura &7(Total: &f%aura% &7| Tier: %tier%&7)."
+  aura-boosted: "&aUpdated &f%player%&a's Aura by &f%delta% &7(Now: &f%aura% &7| %tier%&7)."
+  boss-reward: "&6Boss defeated! &7Your contribution: &e%percent%% &7(%tier%&7, &a+%xp% XP&7)."

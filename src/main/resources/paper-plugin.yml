@@ -1,0 +1,28 @@
+name: OmniWarfront
+version: ${version}
+main: com.salyvn.omniwarfront.OmniWarfrontPlugin
+bootstrapper: com.salyvn.omniwarfront.OmniWarfrontBootstrap
+api-version: "1.21"
+author: SalyVn
+description: Paper and Folia 1.21+ open-world PvP and objective suite uniting team control wards, death echo recovery crystals, PvP aura progression, and boss contribution leaderboards.
+folia-supported: true
+
+dependencies:
+  server:
+    MythicMobs:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+
+permissions:
+  omniwarfront.use:
+    description: Access /warfront conquest hub, control wards, death echoes, aura stats, and boss tracking
+    default: true
+  omniwarfront.admin:
+    description: Access /warfront admin controls, showcase spawning, aura boosts, module toggles, and reloads
+    default: op
