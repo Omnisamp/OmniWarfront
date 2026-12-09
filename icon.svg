@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="64" fill="#1B2618"/>
+  <polygon points="368,0 512,0 512,144" fill="#84CC16"/>
+  <rect x="48" y="448" width="160" height="14" fill="#84CC16"/>
+  <text x="256" y="284" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="196" font-weight="700" fill="#F7FEE7">WF</text>
+  <text x="256" y="426" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="4" fill="#84CC16">WARFRONT</text>
+</svg>
